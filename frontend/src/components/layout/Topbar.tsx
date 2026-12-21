@@ -11,14 +11,14 @@ export function Topbar() {
         </select>
         <Badge variant="outline" className="border-green-500/30 text-green-400 bg-green-500/10">
           <span className="h-1.5 w-1.5 rounded-full bg-green-500 mr-2 animate-pulse"></span>
-          System Operational
+          Training simulation
         </Badge>
       </div>
       
       <div className="flex items-center gap-4">
         <div className="text-sm text-zinc-400 text-right">
           <div>admin@flashguard.demo</div>
-          <div className="text-xs text-zinc-500">Disaster Management Authority</div>
+          <div className="text-xs text-zinc-500">Fictional district</div>
         </div>
         <div className="h-9 w-9 bg-zinc-800 rounded-full flex items-center justify-center">
           <User className="h-5 w-5 text-zinc-400" />

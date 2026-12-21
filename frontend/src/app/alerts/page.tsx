@@ -197,9 +197,9 @@ export default function AlertsPage() {
               Mark as Acknowledged
             </Button>
           )}
-          <Link href={`/evacuation?origin=${selectedAlert.location_id}`} className="w-full">
+          <Link href="/scenarios" className="w-full">
              <Button variant="secondary" className="w-full border border-zinc-700 bg-zinc-800 text-white hover:bg-zinc-700">
-                PLAN EVACUATION
+                COMPARE SCENARIOS
              </Button>
           </Link>
         </div>

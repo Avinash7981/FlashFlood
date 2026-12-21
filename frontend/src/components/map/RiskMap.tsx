@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
-const fetcher = (url: string) => fetch(`http://localhost:8000${url}`).then((res) => res.json());
+const fetcher = (url: string) => fetch(`${url}`).then((res) => res.json());
 
 const BAND_COLORS = {
   LOW: "#22c55e",

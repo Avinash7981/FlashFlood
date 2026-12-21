@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Map, ListOrdered, TestTubes, Bell, Route, Radio, Shield, Settings } from "lucide-react";
+import { LayoutDashboard, Map, ListOrdered, TestTubes, Bell, Shield } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -11,13 +11,10 @@ const navItems = [
   { name: "Priorities", href: "/priorities", icon: ListOrdered },
   { name: "Scenarios", href: "/scenarios", icon: TestTubes },
   { name: "Alerts", href: "/alerts", icon: Bell },
-  { name: "Evacuation", href: "/evacuation", icon: Route },
-  { name: "Sensors", href: "/sensors", icon: Radio },
 ];
 
 const bottomItems = [
-  { name: "Data Sources", href: "/data-sources", icon: Shield },
-  { name: "Admin", href: "/admin", icon: Settings },
+  { name: "Data Sources", href: "/#data-sources", icon: Shield },
 ];
 
 export function Sidebar() {

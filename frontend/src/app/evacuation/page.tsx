@@ -219,6 +219,7 @@ function EvacuationPlannerContent() {
 }
 
 export default function EvacuationPlannerPage() {
+  if (!process.env.NEXT_PUBLIC_ROUTING_ENABLED) return <div className="p-8">Routing is disabled in this simulation. Follow official local emergency instructions.</div>;
   return (
     <Suspense fallback={<div>Loading...</div>}>
       <EvacuationPlannerContent />

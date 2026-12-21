@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { RiskMap } from "@/components/map/RiskMap";
 
-const fetcher = (url: string) => fetch(`http://localhost:8000${url}`).then((res) => res.json());
+const fetcher = (url: string) => fetch(`${url}`).then((res) => res.json());
 
 export default function Dashboard() {
   const { data: summary, error: summaryError } = useSWR("/api/dashboard/summary", fetcher, { refreshInterval: 10000 });
@@ -78,7 +78,7 @@ export default function Dashboard() {
         {/* Right Sidebar */}
         <div className="col-span-2 flex flex-col space-y-6">
           {/* Data Source Status */}
-          <Card className="bg-zinc-950 border-zinc-800 flex flex-col">
+          <Card id="data-sources" className="bg-zinc-950 border-zinc-800 flex flex-col">
             <CardHeader className="py-4 border-b border-zinc-900">
               <CardTitle className="text-sm font-medium">Data Source Status</CardTitle>
             </CardHeader>

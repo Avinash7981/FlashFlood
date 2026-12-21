@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Topbar } from "@/components/layout/Topbar";
-
-const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "FlashGuard AI | Command Center",
@@ -18,7 +15,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} dark bg-zinc-950 text-zinc-50 overflow-hidden`}>
+      <body className={`dark bg-zinc-950 text-zinc-50 overflow-hidden`}>
+        <div role="note" style={{position:"fixed",bottom:4,left:"50%",transform:"translateX(-50%)",zIndex:9999,background:"#392208",color:"#ffdf95",fontSize:12,padding:"5px 12px",borderRadius:8,pointerEvents:"none",width:"max-content",maxWidth:"95vw"}}>Simulation only · Never use for alerts, navigation or emergency decisions</div>
         <div className="flex h-screen w-full">
           <Sidebar />
           <div className="flex flex-col flex-1 min-w-0">
