@@ -38,39 +38,75 @@ export function RiskMap({
     fetcher
   );
 
+  const [fallback, setFallback] = useState(false);
   useEffect(() => {
-    if (map.current && map.current.isStyleLoaded() && geojson) {
-      const source = map.current.getSource("risk-locations") as maplibregl.GeoJSONSource;
-      if (source) {
-        source.setData(activeGeojson);
-      }
-    }
-  }, [activeGeojson, geojson]);
-
-  useEffect(() => {
-    if (map.current && map.current.isStyleLoaded()) {
-      const source = map.current.getSource("catchment-source") as maplibregl.GeoJSONSource;
-      if (source) {
-        if (locDetails && locDetails.catchment_information && locDetails.catchment_information.geometry) {
-           source.setData({
-             type: "FeatureCollection",
-             features: [{
-               type: "Feature",
-               geometry: locDetails.catchment_information.geometry,
-               properties: {}
-             }]
-           });
-        } else {
-           source.setData({ type: "FeatureCollection", features: [] });
+    const container = mapContainer.current;
+    if (!container) return;
+    try {
+      const instance = new maplibregl.Map({
+        container, center: [77.18, 31.25], zoom: 9, minZoom: 6, maxZoom: 14,
+        style: {
+          version: 8,
+          sources: {
+            terrain: {
+              type: "raster", tileSize: 256,
+              tiles: ["https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png"],
+              attribution: "© OpenStreetMap contributors © CARTO"
+            }
+          },
+          layers: [
+            {id: "background", type: "background", paint: {"background-color":"#142532"}},
+            {id: "terrain", type: "raster", source: "terrain"}
+          ]
         }
-      }
+      });
+      map.current = instance;
+      instance.addControl(new maplibregl.NavigationControl(), "top-right");
+      const resize = new ResizeObserver(() => instance.resize());
+      resize.observe(container);
+      return () => {
+        resize.disconnect();
+        instance.remove();
+        map.current = null;
+      };
+    } catch {
+      setFallback(true);
     }
-  }, [locDetails]);
+  }, []);
 
+  useEffect(() => {
+    const instance = map.current;
+    if (!instance || !activeGeojson?.features?.length) return;
+    const bounds = new maplibregl.LngLatBounds();
+    const markers = activeGeojson.features.map((feature: any) => {
+      const p = feature.properties;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "rounded-full bg-zinc-950 px-3 py-1.5 text-xs font-semibold text-white shadow-lg";
+      button.style.border = "2px solid " + BAND_COLORS[p.risk_band as keyof typeof BAND_COLORS];
+      button.textContent = p.location_name + " · " + p.risk_score;
+      button.onclick = () => {
+        setSelectedFeatureProps(p);
+        setSelectedLocationId(p.location_id);
+      };
+      bounds.extend(feature.geometry.coordinates);
+      return new maplibregl.Marker({element: button}).setLngLat(feature.geometry.coordinates).addTo(instance);
+    });
+    instance.fitBounds(bounds, {padding: 90, maxZoom: 10, duration: 0});
+    return () => markers.forEach((m: maplibregl.Marker) => m.remove());
+  }, [activeGeojson]);
 
   return (
     <div className="relative w-full h-full flex flex-col">
-      <div ref={mapContainer} className="flex-1 w-full" />
+      <div ref={mapContainer} className="flex-1 w-full min-h-0" />
+      {fallback && <div className="absolute left-4 top-24 grid gap-3">
+        <p>Map unavailable. Select a sample location.</p>
+        {activeGeojson?.features.map(({properties:p}: any) =>
+          <button className="rounded border p-2" key={p.location_id} onClick={() => {
+            setSelectedFeatureProps(p);
+            setSelectedLocationId(p.location_id);
+          }}>{p.location_name} · {p.risk_score}</button>)}
+      </div>}
 
       {/* Legend */}
       <div className="absolute bottom-6 right-6 bg-zinc-950/90 p-4 rounded-md border border-zinc-800 backdrop-blur-sm shadow-xl z-10">
@@ -182,6 +218,7 @@ export function RiskMap({
                   </Badge>
                 </div>
               </div>
+              <SheetTitle>{locDetails.location_information.name}</SheetTitle>
               <SheetDescription className="text-zinc-400">
                 Catchment: {locDetails.catchment_information.name}
               </SheetDescription>
