@@ -44,14 +44,14 @@ export function RiskMap({
     if (!container) return;
     try {
       const instance = new maplibregl.Map({
-        container, center: [77.18, 31.25], zoom: 9, minZoom: 6, maxZoom: 14,
+        container, attributionControl: {compact: false}, center: [77.18, 31.25], zoom: 9, minZoom: 6, maxZoom: 14,
         style: {
           version: 8,
           sources: {
             terrain: {
               type: "raster", tileSize: 256,
-              tiles: ["https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png"],
-              attribution: "© OpenStreetMap contributors © CARTO"
+              tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+              attribution: "© <a href='https://www.openstreetmap.org/copyright' target='_blank' rel='noopener'>OpenStreetMap contributors</a>"
             }
           },
           layers: [
@@ -109,7 +109,7 @@ export function RiskMap({
       </div>}
 
       {/* Legend */}
-      <div className="absolute bottom-6 right-6 bg-zinc-950/90 p-4 rounded-md border border-zinc-800 backdrop-blur-sm shadow-xl z-10">
+      <div className="absolute bottom-12 right-6 bg-zinc-950/90 p-4 rounded-md border border-zinc-800 backdrop-blur-sm shadow-xl z-10">
         <h4 className="text-sm font-semibold mb-3 text-zinc-200">Risk Bands</h4>
         <div className="space-y-2 text-sm text-zinc-400">
           <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-red-500"></div> Critical</div>

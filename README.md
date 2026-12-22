@@ -12,7 +12,7 @@ FlashGuard is an educational model of how rainfall and soil saturation can chang
 | --- | --- | --- |
 | Dashboard | Next.js 16, React 19 and TypeScript | Serve the training interface and API on Render |
 | Interface | Tailwind CSS 4, Lucide and SWR | Style controls and refresh village data |
-| Map | MapLibre GL JS 6, CARTO and OpenStreetMap | Draw interactive locations over raster tiles |
+| Map | MapLibre GL JS 6 and OpenStreetMap | Draw interactive locations over raster tiles |
 | Simulation | Next.js App Router | Calculate scenario scores from example inputs |
 | Optional spatial service | FastAPI, SQLAlchemy, GeoAlchemy2 and PostGIS | Support the separate Python prototype |
 
@@ -58,4 +58,4 @@ The scenario request returns three rows with baseline and adjusted scores. The s
 
 ## Checks and troubleshooting
 
-Open Risk Map, select Village A and look for **Catchment Summary**. If WebGL is unavailable, use the village controls. Missing background tiles can indicate a blocked CARTO request. Check the API separately using the commands above. At baseline the adjusted scores should equal the originals. With increased rainfall, check all three rows for changes.
+Open Risk Map, select Village A and look for **Catchment Summary**. If WebGL is unavailable, use the village controls. Missing background tiles can indicate a blocked OpenStreetMap request. The browser requests standard tiles directly without an API key. Follow the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/) and use a dedicated provider for heavy traffic. Check the API separately using the commands above. At baseline the adjusted scores should equal the originals. With increased rainfall, check all three rows for changes.
