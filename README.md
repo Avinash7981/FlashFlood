@@ -6,6 +6,22 @@ FlashGuard is an educational model of how rainfall and soil saturation can chang
 
 **This simulation cannot issue emergency alerts or establish safe evacuation routes.** All hosted inputs are examples. Follow official local instructions during an emergency.
 
+## Technology stack
+
+| Layer | Technology | Role |
+| --- | --- | --- |
+| Dashboard | Next.js 16, React 19 and TypeScript | Serve the training interface and API on Render |
+| Interface | Tailwind CSS 4, Lucide and SWR | Style controls and refresh village data |
+| Map | MapLibre GL JS 6, CARTO and OpenStreetMap | Draw interactive locations over raster tiles |
+| Simulation | Next.js App Router | Calculate scenario scores from example inputs |
+| Optional spatial service | FastAPI, SQLAlchemy, GeoAlchemy2 and PostGIS | Support the separate Python prototype |
+
+## How it works
+
+The [API handler](frontend/src/app/api/[...path]/route.ts) supplies village scores through `/api/risk`, alert examples through `/api/alerts` and response rankings through `/api/priorities`. The [risk map](frontend/src/components/map/RiskMap.tsx) connects each village to its catchment details. Select a marker with the mouse or keyboard to explore the factors behind a score.
+
+A scenario submits two multipliers to `/api/scenarios/run`. Compare each village with its own baseline. Acknowledging an alert changes browser cookie state and sends no notification to responders.
+
 ## Try a scenario
 
 1. Open **Scenarios**. Run the baseline with both multipliers at 1.
@@ -39,3 +55,7 @@ curl -H 'Content-Type: application/json' \
 ```
 
 The scenario request returns three rows with baseline and adjusted scores. The separate Python prototype under `backend/` uses FastAPI, PostgreSQL and PostGIS. Its data ingestion and routing features are outside the hosted simulation. Its seed script drops and recreates tables, so use a disposable database only.
+
+## Checks and troubleshooting
+
+Open Risk Map, select Village A and look for **Catchment Summary**. If WebGL is unavailable, use the village controls. Missing background tiles can indicate a blocked CARTO request. Check the API separately using the commands above. At baseline the adjusted scores should equal the originals. With increased rainfall, check all three rows for changes.
