@@ -21,9 +21,9 @@ export default function Dashboard() {
       <div className="flex justify-between items-center">
         <div>
           <h2 className="text-2xl font-bold tracking-tight text-white">Command Center</h2>
-          <p className="text-sm text-zinc-400">
+          <div className="text-sm text-zinc-400">
             Last updated: {summary ? new Date(summary.last_updated_timestamp).toLocaleTimeString() : <Skeleton className="h-4 w-24 inline-block ml-2" />}
-          </p>
+          </div>
         </div>
       </div>
 

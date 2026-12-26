@@ -2,7 +2,11 @@
 
 [Run the flood scenario simulator](https://flashguard-avinash7981.onrender.com)
 
-FlashGuard is an educational model of how rainfall and soil saturation can change flood scores and response priorities across three fictional villages.
+Change rainfall and soil saturation to see how flood scores and response priorities shift across three fictional villages.
+
+![FlashGuard AI — The simulation plots village scores on OpenStreetMap and ranks response priorities.](docs/screenshots/flashguard.png)
+
+*The simulation plots village scores on OpenStreetMap and ranks response priorities.*
 
 **This simulation cannot issue emergency alerts or establish safe evacuation routes.** All hosted inputs are examples. Follow official local instructions during an emergency.
 
